@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VAC — Vulgarisateur Apple &amp; Co.</title>
   <meta name="description" content="VAC, la chaîne de Mat pour mieux comprendre Apple, les apps, l'IA et la technologie, sans jargon.">
-  <meta name="theme-color" content="#0f0f0e">
+  <meta name="theme-color" content="#090908">
   <link rel="canonical" href="https://vac.profduweb.com/">
   <link rel="icon" href="favicon.ico?v=3" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -22,206 +22,187 @@
   <meta name="twitter:image" content="https://vac.profduweb.com/social-card.jpg?v=2">
   <style>
     :root {
-      --bg:#0f0f0e;
-      --ink:#f7f5f1;
-      --muted:#c6c1b8;
-      --blue:#FFC93C;
-      --purple:#FF9A3C;
-      --pink:#FF6F3C;
-      --line:rgba(255,255,255,.16);
-      --max:750px;
+      color-scheme:dark;
+      --bg:#090908;
+      --ink:#fffaf2;
+      --yellow:#ffca3d;
+      --orange:#ff9b3d;
+      --coral:#ff703d;
     }
     * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
     body {
-      min-height:100vh;
-      margin:0;
-      background:
-        radial-gradient(ellipse at 15% -15%,rgba(255,201,60,.07),transparent 42%),
-        radial-gradient(ellipse at 85% -10%,rgba(255,111,60,.07),transparent 42%),
-        var(--bg);
-      color:var(--ink);
-      font-family:"Raleway",sans-serif;
-      line-height:1.5;
-      -webkit-font-smoothing:antialiased;
+      margin:0; color:var(--ink); background:var(--bg);
+      font-family:"Raleway",system-ui,sans-serif; -webkit-font-smoothing:antialiased;
     }
-    a { color:inherit; }
-    main, footer { width:min(calc(100% - 40px),var(--max)); margin:0 auto; }
+    a, button { color:inherit; }
+    button { font:inherit; cursor:pointer; border:0; }
+    :focus-visible { outline:3px solid var(--ink); outline-offset:5px; }
+    main {
+      container-type:inline-size; display:grid; align-items:center; overflow:hidden;
+      min-height:100vh; min-height:100svh;
+    }
     .hero {
-      display:flex;
-      min-height:calc(100vh - 105px);
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      padding:42px 0 30px;
-      text-align:center;
+      position:relative; isolation:isolate; display:grid; justify-items:start;
+      width:min(100%, 1950px, max(1100px, 186svh)); margin:auto; container-type:inline-size;
     }
-    .logo-card {
-      display:grid;
-      width:min(88vw,520px);
-      min-height:170px;
-      place-items:center;
-      padding:10px;
-    }
-    .logo { display:block; width:100%; height:auto; }
-    .brand-line {
-      margin:4px 0 0;
-      color:var(--muted);
-      font-size:clamp(1.65rem,4vw,2.3rem);
-      font-weight:750;
-      line-height:1.05;
-      letter-spacing:-.035em;
+    .content { width:39cqw; margin:5cqw 0 5cqw 7.5cqw; }
+    .logo { display:block; width:94%; height:auto; }
+    h1 {
+      margin:1.55cqw 0 0; font-size:3.02cqw; font-weight:800;
+      letter-spacing:-.045em; line-height:1.12;
     }
     .tagline {
-      max-width:570px;
-      margin:19px 0 0;
-      color:var(--muted);
-      font-size:clamp(1.05rem,2.5vw,1.22rem);
+      margin:2.1cqw 0 2.65cqw; width:96%; color:#e4dfd6; font-weight:500;
+      font-size:max(1.04rem,1.63cqw); line-height:1.48; letter-spacing:-.006em; text-wrap:pretty;
     }
-    .tagline a { color:var(--ink); }
-    .actions { display:grid; width:min(100%,360px); gap:12px; margin-top:30px; }
+    .tagline strong { font-weight:750; color:var(--ink); white-space:nowrap; }
     .action {
-      display:flex;
-      min-height:55px;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      border-radius:999px;
-      background:linear-gradient(100deg,var(--blue),var(--purple) 52%,var(--pink));
-      color:#0f0f0e;
-      font-family:inherit;
-      font-size:1.05rem;
-      font-weight:750;
-      text-decoration:none;
-      box-shadow:0 12px 28px rgba(255,154,60,.18);
-      transition:transform 160ms ease,box-shadow 160ms ease;
+      display:flex; gap:.6em; align-items:center; justify-content:center;
+      width:max(18rem,28cqw); min-height:max(3.5rem,5.35cqw); padding:.7em;
+      background:linear-gradient(105deg,var(--yellow) 5%,var(--orange) 59%,var(--coral));
+      border-radius:999px; color:var(--bg); font-size:max(1.2rem,1.95cqw); font-weight:800;
+      letter-spacing:-.025em; transition:transform .18s, box-shadow .18s;
     }
-    button.action { width:100%; border:0; cursor:pointer; }
-    .action:hover { transform:translateY(-2px); box-shadow:0 16px 34px rgba(255,111,60,.25); }
-    .action:focus-visible, .modal-close:focus-visible, .modal-links a:focus-visible, .socials a:focus-visible {
-      outline:3px solid var(--ink);
-      outline-offset:3px;
+    .action svg { width:1.32em; height:1.32em; fill:currentColor; }
+    .action:hover { transform:translateY(-2px); box-shadow:0 10px 36px #ff85242e; }
+    .socials {
+      display:flex; align-items:center; flex-wrap:wrap; gap:0 2.35cqw;
+      margin-top:1.6cqw; font-size:max(.85rem,1.29cqw); font-weight:650;
     }
-    .play-icon {
-      width:23px;
-      height:23px;
-      fill:none;
-      stroke:currentColor;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-      stroke-width:1.9;
+    .socials a { display:flex; align-items:center; gap:.55em; min-height:44px; text-decoration:none; }
+    .socials svg { width:1.36em; height:1.36em; fill:currentColor; }
+    .socials a:hover { color:var(--yellow); }
+
+    /* Les bandes suivent le Macintosh quand la fenêtre change de taille. */
+    .art {
+      position:absolute; width:43cqw; left:51.4cqw; top:50%;
+      transform:translateY(-50%); aspect-ratio:1;
     }
-    footer { padding:0 0 28px; color:var(--muted); font-size:.9rem; text-align:center; }
-    .socials { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
-    .socials a { display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
-    .socials a:hover { color:var(--ink); }
-    .social-dot { width:8px; height:8px; border-radius:50%; background:var(--pink); }
-    .socials a:nth-child(2) .social-dot { background:var(--purple); }
-    .socials a:nth-child(3) .social-dot { background:var(--blue); }
-    .modal[hidden] { display:none; }
-    .modal {
-      position:fixed;
-      z-index:10;
-      inset:0;
-      display:grid;
-      place-items:center;
-      padding:24px;
-      background:rgba(0,0,0,.72);
-      backdrop-filter:blur(9px);
+    .artwork { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+    .ribbons-small { display:none; }
+    .computer { position:relative; width:100%; height:auto; display:block; pointer-events:none; }
+    .screen {
+      position:absolute; top:11%; left:24%; width:44%; height:37%;
+      border-radius:18%; transform:skew(-8deg,-3deg);
     }
-    .modal-card {
-      position:relative;
-      width:min(100%,500px);
-      padding:40px;
-      border:1px solid var(--line);
-      border-radius:24px;
-      background:#1b1b19;
-      box-shadow:0 25px 70px rgba(0,0,0,.45);
+    .screen:hover { background:radial-gradient(ellipse,#ffae343d,transparent 70%); }
+    .screen:focus-visible { outline-color:var(--yellow); }
+    @media (max-width:960px) {
+      .content { margin-left:5cqw; width:42cqw; }
+      .logo { width:96%; }
+      h1 { font-size:3.32cqw; }
+      .socials { gap:0 1.8cqw; }
+      .art { width:45cqw; left:51.8cqw; }
+      .ribbons { transform:translate(108px, -10px) rotate(-38deg); transform-origin:300px 300px; }
     }
-    .modal-card h2 { margin:0 0 26px; font-size:2rem; line-height:1; letter-spacing:-.04em; }
+    @media (max-width:760px), (max-aspect-ratio:4/5) {
+      .hero { width:min(100%,600px); }
+      .content { display:contents; }
+      .logo { width:65cqw; margin:7cqw auto 0; }
+      h1 { margin:2.5cqw auto 0; text-align:center; font-size:5.45cqw; }
+      .art { position:relative; grid-row:3; top:auto; left:auto; transform:none; width:66cqw; margin:6cqw auto; }
+      .ribbons { display:none; }
+      .ribbons-small { display:inline; }
+      .tagline {
+        width:88cqw; text-align:center; text-wrap:balance;
+        margin:0 auto 5.2cqw; font-size:max(1rem,4.38cqw); line-height:1.4;
+      }
+      .action { margin:auto; width:87cqw; min-height:14.5cqw; font-size:max(1.15rem,5.6cqw); }
+      .socials { margin:3.2cqw auto 5cqw; width:87cqw; justify-content:space-between; font-size:max(.75rem,3.55cqw); }
+      .socials a { gap:.4em; }
+    }
+    @media (max-width:360px) {
+      .art { width:62cqw; margin-block:5cqw; }
+    }
+
+    dialog {
+      width:min(500px,100% - 28px); padding:0; color:var(--ink); border:1px solid #ffffff29;
+      border-radius:24px; background:#1b1b19; box-shadow:0 25px 70px #0007;
+    }
+    dialog::backdrop { background:#000b; backdrop-filter:blur(9px); }
+    body:has(dialog[open]) { overflow:hidden; }
+    .modal-card { padding:clamp(20px,5vw,40px); }
+    .modal-card h2 { margin:0 45px 26px 0; font-size:clamp(1.4rem,6vw,2rem); line-height:1.1; letter-spacing:-.04em; }
     .modal-close {
-      position:absolute;
-      top:16px;
-      right:16px;
-      display:grid;
-      width:38px;
-      height:38px;
-      place-items:center;
-      border:0;
-      border-radius:50%;
-      background:rgba(255,255,255,.1);
-      color:var(--ink);
-      font-size:1.7rem;
-      cursor:pointer;
+      position:absolute; top:15px; right:15px; width:40px; height:40px;
+      border-radius:50%; background:#ffffff18; font:1.7rem system-ui;
     }
-    .modal-close:hover { background:var(--pink); color:#0f0f0e; }
+    .modal-close:hover { background:var(--coral); color:var(--bg); }
     .modal-links { display:grid; gap:9px; }
     .modal-links a {
-      display:flex;
-      min-height:55px;
-      align-items:center;
-      gap:14px;
-      padding:0 17px;
-      border-radius:11px;
-      background:#292927;
-      color:var(--ink);
-      font-weight:650;
-      text-decoration:none;
-      transition:background 160ms ease,transform 160ms ease;
+      display:flex; min-height:55px; align-items:center; gap:14px; padding:10px 15px;
+      border-radius:11px; background:#292927; font-weight:650; text-decoration:none;
     }
-    .modal-links a:hover { transform:translateX(2px); background:#373632; }
-    .link-icon {
-      display:grid;
-      width:30px;
-      height:30px;
-      flex:0 0 30px;
-      place-items:center;
-      color:var(--pink);
-    }
+    .modal-links a:hover { background:#373632; }
+    .link-icon { display:grid; flex:0 0 30px; place-items:center; color:var(--yellow); }
     .link-icon svg {
-      width:25px;
-      height:25px;
-      fill:none;
-      stroke:currentColor;
-      stroke-linecap:round;
-      stroke-linejoin:round;
-      stroke-width:1.8;
+      width:25px; height:25px; fill:none; stroke:currentColor;
+      stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8;
     }
-    .modal-links a:nth-child(2) .link-icon { color:var(--purple); }
-    .modal-links a:nth-child(3) .link-icon { color:var(--blue); }
-    .modal-links a:nth-child(4) .link-icon { color:var(--pink); }
-    @media (max-width:560px) {
-      main, footer { width:min(calc(100% - 28px),var(--max)); }
-      .hero { min-height:calc(100vh - 130px); padding-top:28px; }
-      .logo-card { min-height:135px; padding:8px; }
-      .modal-card { padding:38px 20px 20px; }
-    }
+    .modal-links a:nth-child(2) .link-icon { color:var(--orange); }
+    .modal-links a:nth-child(3) .link-icon { color:var(--coral); }
     @media (prefers-reduced-motion:reduce) {
-      *, *::before, *::after { scroll-behavior:auto!important; transition:none!important; }
+      .action, .action:hover { transition:none; transform:none; }
     }
   </style>
 </head>
 <body>
   <main>
     <header class="hero">
-      <div class="logo-card">
-        <img class="logo" src="VAC-nouveau.png" alt="VAC — Vulgarisateur Apple &amp; Co." width="1480" height="402">
-      </div>
-      <h1 class="brand-line">Vulgarisateur Apple &amp; Co.</h1>
-      <p class="tagline">Des vidéos pour mieux utiliser la technologie, faire durer vos appareils, protéger vos données et découvrir des outils vraiment utiles. Apple, logiciels, productivité, vie privée et numérique expliqué simplement, sans jargon.</p>
-      <div class="actions">
-        <button class="action" id="open-modal" type="button">
-          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="4"/>
-            <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/>
-          </svg>
+      <div class="content">
+        <img class="logo" src="VAC-nouveau.png" alt="VAC — Vulgarisateur Apple &amp; Co." width="1480" height="402" fetchpriority="high">
+        <h1>Vulgarisateur Apple &amp; Co.</h1>
+        <p class="tagline">Des vidéos pour mieux utiliser vos appareils Apple, les faire durer, protéger vos données et découvrir des apps utiles. <strong>Sans jargon.</strong></p>
+        <button class="action" id="open-modal" type="button" aria-haspopup="dialog" aria-controls="vac-modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3.5C1 3.5 0 3.9 0 12S1 20.5 12 20.5 24 20.1 24 12 23 3.5 12 3.5ZM9.6 8.3v7.4l6.4-3.7Z"/></svg>
           Découvrir VAC
         </button>
+        <nav class="socials" aria-label="Réseaux sociaux de profduweb">
+          <a href="https://instagram.com/profduweb">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="6"/><circle cx="12" cy="12" r="5"/></g><circle cx="18.4" cy="5.6" r="1.45"/></svg>
+            Instagram
+          </a>
+          <a href="https://bsky.app/profile/profduweb.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>
+            Bluesky
+          </a>
+          <a href="https://mastodon.social/@profduweb">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></svg>
+            Mastodon
+          </a>
+        </nav>
+      </div>
+      <div class="art">
+        <svg class="artwork" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <path id="stripe" d="M-450 3400V680Q-450 395 -165 395H260Q620 395 810 65L2300 -2500"/>
+            <path id="star" d="M0-32C3-7 5-4 25 0 5 3 3 6 0 32-3 6-5 3-25 0-5-4-3-7 0-32"/>
+            <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle r="1.6" cx="4.5" cy="4.5" fill="#ffae47"/>
+            </pattern>
+          </defs>
+          <g class="ribbons" fill="none" stroke-width="61" transform="translate(0 -76) rotate(-38 300 300)">
+            <use href="#stripe" stroke="var(--yellow)" y="-60"/>
+            <use href="#stripe" stroke="var(--orange)"/>
+            <use href="#stripe" stroke="var(--coral)" y="60"/>
+          </g>
+          <g class="ribbons-small" fill="none" stroke-width="61" transform="rotate(-13 300 300)">
+            <path d="M-1400 240H2000" stroke="var(--yellow)"/>
+            <path d="M-1400 300H2000" stroke="var(--orange)"/>
+            <path d="M-1400 360H2000" stroke="var(--coral)"/>
+          </g>
+          <circle cx="168" cy="173" r="158" fill="url(#dots)" opacity=".45"/>
+          <circle cx="462" cy="405" r="130" fill="url(#dots)" opacity=".45"/>
+          <use href="#star" x="33" y="103" fill="var(--yellow)"/>
+          <use href="#star" transform="translate(79 68) scale(.48)" fill="var(--ink)"/>
+          <use href="#star" transform="translate(601 369) scale(.72)" fill="var(--orange)"/>
+        </svg>
+        <img class="computer" src="assets/macintosh.webp" alt="" width="1254" height="1254" fetchpriority="high">
+        <a class="screen" href="https://www.youtube.com/@appetco" aria-label="Voir les vidéos de VAC sur YouTube"></a>
       </div>
     </header>
   </main>
-
-  <div class="modal" id="vac-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <dialog id="vac-modal" aria-labelledby="modal-title">
     <div class="modal-card">
       <button class="modal-close" id="close-modal" type="button" aria-label="Fermer la fenêtre">×</button>
       <h2 id="modal-title">Retrouver VAC</h2>
@@ -246,26 +227,14 @@
         -->
       </div>
     </div>
-  </div>
-
-  <footer>
-    <div class="socials" aria-label="Réseaux sociaux de profduweb">
-      <a href="https://instagram.com/profduweb"><span class="social-dot"></span>Instagram</a>
-      <a href="https://bsky.app/profile/profduweb.com"><span class="social-dot"></span>Bluesky</a>
-      <a href="https://mastodon.social/@profduweb"><span class="social-dot"></span>Mastodon</a>
-    </div>
-  </footer>
-
+  </dialog>
   <script>
-    const openModal = document.getElementById('open-modal');
     const modal = document.getElementById('vac-modal');
-    const closeModal = document.getElementById('close-modal');
-    const close = () => { modal.hidden = true; openModal.focus(); };
-
-    openModal.addEventListener('click', () => { modal.hidden = false; closeModal.focus(); });
-    closeModal.addEventListener('click', close);
-    modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.hidden) close(); });
+    document.getElementById('open-modal').addEventListener('click', () => modal.showModal());
+    document.getElementById('close-modal').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => {
+      if (event.target === modal) modal.close();
+    });
   </script>
 </body>
 </html>
