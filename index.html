@@ -55,7 +55,10 @@
       margin:2.1cqw 0 2.65cqw; width:96%; color:#e4dfd6; font-weight:500;
       font-size:max(1.04rem,1.63cqw); line-height:1.48; letter-spacing:-.006em; text-wrap:pretty;
     }
+    .tagline span { display:inline-block; }
     .tagline strong { font-weight:750; color:var(--ink); white-space:nowrap; }
+    .tagline a { text-underline-offset:.17em; }
+    .tagline a:hover { color:var(--yellow); }
     .action {
       display:flex; gap:.6em; align-items:center; justify-content:center;
       width:max(18rem,28cqw); min-height:max(3.5rem,5.35cqw); padding:.7em;
@@ -152,7 +155,7 @@
       <div class="content">
         <img class="logo" src="VAC-nouveau.png" alt="VAC — Vulgarisateur Apple &amp; Co." width="1480" height="402" fetchpriority="high">
         <h1>Vulgarisateur Apple &amp; Co.</h1>
-        <p class="tagline">Des vidéos pour mieux utiliser vos appareils Apple, les faire durer, protéger vos données et découvrir des apps utiles. <strong>Sans jargon.</strong></p>
+        <p class="tagline">Des vidéos pour mieux utiliser vos appareils Apple, les faire durer, protéger vos données et découvrir des apps utiles. <span><strong>Sans jargon</strong> et animé par&nbsp;<strong><a href="https://profduweb.com/">Mat</a></strong>.</span></p>
         <button class="action" id="open-modal" type="button" aria-haspopup="dialog" aria-controls="vac-modal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3.5C1 3.5 0 3.9 0 12S1 20.5 12 20.5 24 20.1 24 12 23 3.5 12 3.5ZM9.6 8.3v7.4l6.4-3.7Z"/></svg>
           Découvrir VAC
